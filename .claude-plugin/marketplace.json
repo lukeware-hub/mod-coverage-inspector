@@ -1,6 +1,16 @@
 {
-  "name": "coverage-inspector",
-  "owner": { "name": "lukeware-hub" },
-  "metadata": { "description": "Claude Code mods by lukeware-hub." },
-  "plugins": [{ "name": "coverage-inspector", "source": "./" }]
+  "name": "mod-coverage-inspector",
+  "owner": {
+    "name": "lukeware-hub"
+  },
+  "metadata": {
+    "description": "Claude Code mods by lukeware-hub."
+  },
+  "plugins": [
+    {
+      "name": "mod-coverage-inspector",
+      "source": "./",
+      "version": "0.2.0"
+    }
+  ]
 }

@@ -82,10 +82,10 @@ export type CoverageView = {
 declare module 'claude-code' {
   // The coverage_status tool takes no input.
   interface McpToolInputs {
-    'mcp__coverage-inspector__coverage_status': {}
+    'mcp__mod-coverage-inspector__coverage_status': {}
   }
 
   interface PluginState {
-    'coverage-inspector': { view: Shaped<CoverageView> }
+    'mod-coverage-inspector': { view: Shaped<CoverageView> }
   }
 }

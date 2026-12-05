@@ -14,7 +14,7 @@ const file = (text: string, mtimeMs = FRESH, extra: Partial<FakeFile> = {}): Fak
 const reports = (): Record<string, FakeFile> => ({ [`${ROOT}/coverage/lcov.info`]: file(LCOV), [`${ROOT}/reports/junit.xml`]: file(JUNIT) })
 
 const atoms = () => (globalThis as { __atoms: Map<string, unknown> }).__atoms
-const viewOf = (): CoverageView => atoms().get('coverage-inspector:view') as CoverageView
+const viewOf = (): CoverageView => atoms().get('mod-coverage-inspector:view') as CoverageView
 const settle = () => new Promise(resolve => setTimeout(resolve, 5))
 
 let ids = 0
@@ -279,10 +279,10 @@ describe('stale figures', () => {
     const b = await withRun({})
     b.fake.git.status = ' M src/a.ts\n'
     b.fake.files[`${ROOT}/src/a.ts`] = file('x', NOW + 5000)
-    atoms().set('coverage-inspector:view', { ...viewOf(), isScanning: true })
+    atoms().set('mod-coverage-inspector:view', { ...viewOf(), isScanning: true })
     await tick(b)
     expect(viewOf().staleFiles).toBe(0)
-    atoms().set('coverage-inspector:view', { ...viewOf(), isScanning: false })
+    atoms().set('mod-coverage-inspector:view', { ...viewOf(), isScanning: false })
     b.fake.git.failing = true
     await tick(b)
     expect(viewOf().staleFiles).toBe(0)

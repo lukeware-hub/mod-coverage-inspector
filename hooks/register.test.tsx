@@ -50,7 +50,7 @@ function stubEngine(on: On, host: Host) {
     return { value: { exitCode: 0, stdout: out, stderr: '', isStdoutTruncated: false, isStderrTruncated: false } }
   })
   on('command.register', (_, e) => ({ value: { command: e.name } }))
-  on('tool.register', (_, e) => ({ value: { tool: `mcp__coverage-inspector__${e.name}` } }))
+  on('tool.register', (_, e) => ({ value: { tool: `mcp__mod-coverage-inspector__${e.name}` } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('turn.complete', (_, e) => ({ text: e.answer }))
   return { clock }

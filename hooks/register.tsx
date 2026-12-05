@@ -8,8 +8,8 @@ import { detectRun, userPatterns } from './detect'
 import { addRun, buildRun, flakyTests, type Finished } from './run'
 import { findReports, readReports } from './scan'
 
-export const PLUGIN = 'coverage-inspector'
-export const TOOL = 'mcp__coverage-inspector__coverage_status'
+export const PLUGIN = 'mod-coverage-inspector'
+export const TOOL = 'mcp__mod-coverage-inspector__coverage_status'
 // The band sits right above Git Inspector's, and above Session Inspector's when Git Inspector is off.
 const GIT = 'git-inspector'
 const SESSION = 'session-inspector'
@@ -21,7 +21,7 @@ const GIT_ENV = { GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never', LC_ALL: 'C
 const SHELLS = new Set(['Bash', 'PowerShell'])
 
 const INITIAL: CoverageView = { history: [], flaky: [], staleFiles: 0, isScanning: false }
-const view = atom({ plugin: 'coverage-inspector', key: 'view' } as const, INITIAL as CoverageView, { shape: 'view-1' })
+const view = atom({ plugin: 'mod-coverage-inspector', key: 'view' } as const, INITIAL as CoverageView, { shape: 'view-1' })
 
 const DESCRIPTION =
   "Reads the health of the project's tests as the Coverage Inspector band last saw it: the last test run (runner, command, duration, passed or failed, full or partial), test counts, line, branch and function coverage with the change since the last full run, coverage of the lines changed since the last commit (patch), the failing tests, the slowest test, tests that flip between passing and failing (flaky), the trend of the last runs, and how many files changed after the run (stale). last is absent when no test run was seen yet. Takes no input."
